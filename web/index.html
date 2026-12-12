@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Describe a task. Skill Composer retrieves matching skills from the Skill-Info catalogue, orders them into a workflow, and generates a combined SKILL.md. Retrieval + template composition — no LLM.">
+<title>Skill Composer — compose a skill from 716</title>
+<link rel="stylesheet" href="composer.css">
+</head>
+<body>
+<a class="skip-link" href="#task-input">Skip to task input</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="header-copy">
+      <p class="eyebrow">Crazy Concepts · GeltraxGT · Skill-Info catalogue</p>
+      <h1>Skill Composer</h1>
+      <p class="lede">Describe a task. The composer retrieves the skills that fit,
+        shows its evidence, orders them into a workflow, and writes you a
+        brand-new combined <code>SKILL.md</code>.</p>
+      <p class="honest-label"><span aria-hidden="true">◎</span>
+        Retrieval + template composition — no LLM</p>
+    </div>
+    <div class="header-status" aria-label="Catalogue status">
+      <p class="status-line" id="catalogue-status">
+        <span class="status-icon" aria-hidden="true">…</span>
+        <span id="catalogue-status-text">Loading catalogue…</span>
+      </p>
+      <p class="status-note">Hybrid BM25 + TF-IDF over name, category,
+        description and how-it-works. Same task + same catalogue =
+        same composition, every time.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <section class="panel compose-panel" aria-labelledby="compose-heading">
+    <h2 id="compose-heading"><span class="step-no" aria-hidden="true">1</span> Describe the task</h2>
+    <form id="task-form" novalidate>
+      <label for="task-input">What do you want to get done?</label>
+      <textarea id="task-input" name="task" rows="4" maxlength="500"
+        placeholder="e.g. Build an accessible React dashboard with charts, tests and a deploy pipeline"
+        aria-describedby="task-hint"></textarea>
+      <p class="hint" id="task-hint">Plain words work best — name the artefact,
+        the craft and the constraints. Press Ctrl+Enter (or Cmd+Enter) to compose.</p>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="top-n">Skills to select</label>
+          <select id="top-n" name="top">
+            <option value="6">6 — lean</option>
+            <option value="9">9</option>
+            <option value="12" selected>12 — balanced</option>
+            <option value="18">18 — thorough</option>
+          </select>
+        </div>
+        <button type="submit" id="compose-button" class="primary-button" disabled>
+          Compose workflow
+        </button>
+      </div>
+    </form>
+
+    <div class="examples">
+      <h3 id="examples-heading">Try an example</h3>
+      <ul class="example-list" aria-labelledby="examples-heading">
+        <li><button type="button" class="example-task"
+          data-task="Build an accessible React dashboard with data charts, component tests and a CI deploy pipeline">Accessible React dashboard, tested &amp; deployed</button></li>
+        <li><button type="button" class="example-task"
+          data-task="Design a brand identity and landing page for a coffee subscription, with typography and colour system">Brand identity + landing page</button></li>
+        <li><button type="button" class="example-task"
+          data-task="Create a short product launch video with motion graphics, captions and social cuts">Product launch video</button></li>
+        <li><button type="button" class="example-task"
+          data-task="Audit a web app for performance and security, fix the issues, and set up monitoring">Performance &amp; security audit</button></li>
+      </ul>
+    </div>
+
+    <div class="how-it-works">
+      <h3>How it decides</h3>
+      <ol>
+        <li><strong>Retrieve.</strong> BM25 + TF-IDF cosine rank every skill
+          against your words; each pick carries the matched terms as evidence.</li>
+        <li><strong>Order.</strong> Category + keyword cues place each skill in
+          discover → design → build → verify → ship → operate.</li>
+        <li><strong>Flag, never drop.</strong> Near-duplicates and same-phase
+          overlaps are surfaced as conflicts for you to resolve.</li>
+        <li><strong>Generate.</strong> A template writes the combined
+          <code>SKILL.md</code> and plan — no model invents anything.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="results-column" aria-labelledby="results-heading">
+    <h2 id="results-heading" tabindex="-1"><span class="step-no" aria-hidden="true">2</span> Your workflow</h2>
+
+    <p class="visually-hidden" id="status-region" role="status" aria-live="polite"></p>
+
+    <!-- Immediate loading skeleton: present in the HTML itself, so the page
+         is never blank while the catalogue loads. -->
+    <div id="loading-skeleton" class="skeleton" aria-hidden="true">
+      <p class="skeleton-label">Loading the Skill-Info catalogue…</p>
+      <div class="skeleton-bar w-70"></div>
+      <div class="skeleton-bar w-45"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card short"></div>
+    </div>
+
+    <div id="error-state" class="state state-error" hidden>
+      <p class="state-title"><span aria-hidden="true">✕</span> Catalogue could not be loaded</p>
+      <p id="error-message">The skill catalogue (<code>../data/catalogue.json</code>)
+        did not load, so there is nothing to compose from yet.</p>
+      <p>If you opened this page from a fresh clone, generate the catalogue first,
+        then retry. Nothing was composed and nothing was guessed.</p>
+      <button type="button" id="retry-button" class="secondary-button">Retry loading catalogue</button>
+    </div>
+
+    <div id="empty-state" class="state state-empty" hidden>
+      <p class="state-title"><span aria-hidden="true">○</span> No composition yet</p>
+      <p>Describe a task on the left — or pick an example — and the composed
+        workflow will appear here, phase by phase, with the evidence for
+        every skill selected.</p>
+    </div>
+
+    <div id="no-match-state" class="state state-nomatch" hidden>
+      <p class="state-title"><span aria-hidden="true">△</span> No skills matched strongly enough</p>
+      <p id="no-match-message">Nothing in the catalogue cleared the match
+        threshold for that task. The composer would rather say so than
+        pad a workflow with weak picks.</p>
+      <p>Try naming the artefact and the craft: “landing page”, “video”,
+        “tests”, “deploy”, “brand”, “animation”.</p>
+    </div>
+
+    <div id="results" hidden>
+      <div class="results-summary" id="results-summary"></div>
+
+      <div class="download-row">
+        <button type="button" id="download-skill" class="primary-button">
+          Download SKILL.md
+        </button>
+        <button type="button" id="download-plan" class="secondary-button">
+          Download plan.md
+        </button>
+        <p class="hint">Generated in your browser from the composition below.
+          Frontmatter, phases, evidence, conflicts and provenance included.</p>
+      </div>
+
+      <section id="conflicts-section" aria-labelledby="conflicts-heading" hidden>
+        <h3 id="conflicts-heading"><span aria-hidden="true">△</span> Conflicts to resolve</h3>
+        <p class="hint">Flagged, never silently dropped. Keep one, merge them,
+          or keep both deliberately — the generated skill records the choice
+          as yours to make.</p>
+        <ul id="conflicts-list" class="conflicts-list"></ul>
+      </section>
+
+      <div id="phases" class="phases"></div>
+    </div>
+  </section>
+</main>
+
+<section class="wrap gallery" aria-labelledby="gallery-heading">
+  <h2 id="gallery-heading">Demo compositions</h2>
+  <p class="hint">Real compositions generated by running the composer on
+    varied tasks — each with its <code>composition.json</code>,
+    <code>SKILL.md</code>, <code>plan.md</code> and rationale.</p>
+  <div id="gallery-list" class="gallery-list"></div>
+  <p id="gallery-empty" class="state state-empty" hidden>
+    <span aria-hidden="true">○</span> No demos published yet — compose a task
+    above to make the first one.
+  </p>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Skill Composer · Crazy Concepts · Catalogue: Skill-Info (metadata and
+      links only — skill source stays in Skill-Info under its own licence).
+      Retrieval + template composition — no LLM.</p>
+  </div>
+</footer>
+
+<script src="composer.js"></script>
+</body>
+</html>
