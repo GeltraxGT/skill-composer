@@ -7,7 +7,10 @@ conflicts, Blob downloads of SKILL.md/plan.md, gallery, ?task= support,
 keyboard operability, prefers-reduced-motion, honest no-LLM label.
 """
 
+import json
 import re
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -215,6 +218,81 @@ class DownloadAndGalleryTest(unittest.TestCase):
         self.assertIn("safeSkillUrl", self.js)
         self.assertIn('parsed.hostname === "github.com"', self.js)
         self.assertIn("Open in Skill-Info", self.js)
+
+
+class PrototypeMapRegressionTest(unittest.TestCase):
+    """Issue #7: a stem colliding with Object.prototype ("constructors"
+    -> "constructor") must not poison retrieval. Plain {} maps read the
+    inherited constructor function, turning lengths/scores into NaN and
+    filtering out every candidate; token-keyed maps must therefore be
+    null-prototype (Object.create(null))."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.js = read("composer.js")
+
+    def test_token_keyed_maps_are_null_prototype(self):
+        for declaration in (
+            "var STOPWORDS = Object.create(null);",
+            "var tf = Object.create(null);",
+            "var df = Object.create(null);",
+            "var idf = Object.create(null);",
+            "var queryDisplay = Object.create(null);",
+            "var PHASE_CUE_STEMS = Object.create(null);",
+            "PHASE_CUE_STEMS[phase] = Object.create(null);",
+            "seen = Object.create(null);",
+            "var set = Object.create(null);",
+            "var conflicted = Object.create(null);",
+        ):
+            self.assertIn(declaration, self.js, declaration)
+
+    @unittest.skipUnless(shutil.which("node"), "node not available")
+    def test_constructors_token_does_not_poison_retrieval(self):
+        script = """
+const composer = require(process.argv[1]);
+const skills = [
+  { name: "dart-code-review", category: "Code/Backend", also_fits: [],
+    description: "Review Dart constructors, toString and hasOwnProperty usage in classes.",
+    how: "Check constructors and toString overrides.", url: "", path: "a" },
+  { name: "react-dashboard", category: "Code/Frontend-UI", also_fits: [],
+    description: "Build accessible React dashboards with charts.",
+    how: "Build React dashboard components and test accessibility.",
+    url: "", path: "b" },
+  { name: "video-editor", category: "Video", also_fits: [],
+    description: "Edit travel videos with motion graphics and captions.",
+    how: "Edit video, add captions.", url: "", path: "c" }
+];
+const index = composer.buildIndex(skills);
+const names = (task) =>
+  composer.retrieve(index, task, 12).map((r) => r.skill.name);
+const composition =
+  composer.compose(index, "build an accessible React dashboard with charts", 12);
+console.log(JSON.stringify({
+  avgLength: index.avgLength,
+  constructorDf: index.df["constructor"],
+  dashboard: names("build an accessible React dashboard with charts"),
+  constructors: names("review dart constructors"),
+  nonsense: names("zorblax quux flibberty gibbet"),
+  composed: composition
+    ? composition.phases.flatMap((p) => p.skills.map((s) => s.name))
+    : null
+}));
+"""
+        result = subprocess.run(
+            ["node", "-e", script, str(WEB / "composer.js")],
+            capture_output=True, text=True, timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        out = json.loads(result.stdout)
+        # Finite lengths: the NaN poisoning is gone.
+        self.assertIsInstance(out["avgLength"], (int, float))
+        self.assertEqual(out["constructorDf"], 1)
+        # An unrelated task still ranks, and the poisoned skill itself is
+        # findable by the very term that used to break the index.
+        self.assertEqual(out["dashboard"], ["react-dashboard"])
+        self.assertEqual(out["constructors"], ["dart-code-review"])
+        self.assertEqual(out["nonsense"], [])
+        self.assertEqual(out["composed"], ["react-dashboard"])
 
 
 if __name__ == "__main__":

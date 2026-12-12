@@ -112,7 +112,11 @@ var PHASE_IO = {
 /* Field weights for retrieval: name matters most, prose least. */
 var FIELD_WEIGHTS = { name: 3, category: 2, also_fits: 1.5, description: 1.5, how: 1 };
 
-var STOPWORDS = {};
+/* Null-prototype maps for every dictionary keyed by tokens/terms:
+ * a plain {} inherits Object.prototype, so a stem like "constructor"
+ * (from "constructors") would read the inherited constructor function
+ * instead of undefined and poison counts/lengths with NaN (#7). */
+var STOPWORDS = Object.create(null);
 ("a an and are as at be by for from get how i in into is it me my of on or " +
  "our per set that the this to up use using via want we with you your").split(" ")
   .forEach(function (w) { STOPWORDS[w] = true; });
@@ -164,7 +168,7 @@ function stemmedTokens(text) {
  */
 function buildIndex(skills) {
   var docs = skills.map(function (skill) {
-    var tf = {};   /* stem -> weighted frequency */
+    var tf = Object.create(null); /* stem -> weighted frequency */
     var fields = {
       name: skill.name || "",
       category: skill.category || "",
@@ -182,13 +186,13 @@ function buildIndex(skills) {
     return { skill: skill, tf: tf, length: length, norm: 0 };
   });
 
-  var df = {};
+  var df = Object.create(null);
   docs.forEach(function (doc) {
     Object.keys(doc.tf).forEach(function (tok) { df[tok] = (df[tok] || 0) + 1; });
   });
 
   var n = docs.length || 1;
-  var idf = {};
+  var idf = Object.create(null);
   Object.keys(df).forEach(function (tok) {
     /* BM25 idf, always positive. */
     idf[tok] = Math.log(1 + (n - df[tok] + 0.5) / (df[tok] + 0.5));
@@ -221,7 +225,7 @@ function buildIndex(skills) {
  * the whole task is an honest no-match.
  */
 function retrieve(index, task, topN) {
-  var queryDisplay = {}; /* stem -> first raw query term, for evidence */
+  var queryDisplay = Object.create(null); /* stem -> first raw query term, for evidence */
   tokenize(task).forEach(function (tok) {
     var s = stem(tok);
     if (!queryDisplay[s]) queryDisplay[s] = tok;
@@ -309,9 +313,9 @@ function evidenceFor(index, result) {
 /* Phase assignment + conflicts                                       */
 /* ------------------------------------------------------------------ */
 
-var PHASE_CUE_STEMS = {};
+var PHASE_CUE_STEMS = Object.create(null);
 PHASES.forEach(function (phase) {
-  PHASE_CUE_STEMS[phase] = {};
+  PHASE_CUE_STEMS[phase] = Object.create(null);
   PHASE_CUES[phase].forEach(function (cue) { PHASE_CUE_STEMS[phase][stem(cue)] = true; });
 });
 
@@ -324,7 +328,7 @@ function assignPhase(skill) {
   var bestPhase = "build", bestScore = 0;
   PHASES.forEach(function (phase) {
     var cues = PHASE_CUE_STEMS[phase];
-    var score = 0, proseHits = 0, seen = {};
+    var score = 0, proseHits = 0, seen = Object.create(null);
     categoryTokens.forEach(function (t) { if (cues[t] && !seen["c" + t]) { seen["c" + t] = 1; score += 3; } });
     nameTokens.forEach(function (t) { if (cues[t] && !seen["n" + t]) { seen["n" + t] = 1; score += 2; } });
     proseTokens.forEach(function (t) {
@@ -338,7 +342,7 @@ function assignPhase(skill) {
 }
 
 function descriptionTokenSet(skill) {
-  var set = {};
+  var set = Object.create(null);
   stemmedTokens((skill.description || "") + " " + (skill.how || ""))
     .forEach(function (t) { set[t] = true; });
   return set;
@@ -609,7 +613,7 @@ function safeSkillUrl(url) {
 }
 
 function renderComposition(composition) {
-  var conflicted = {};
+  var conflicted = Object.create(null);
   composition.conflicts.forEach(function (c) {
     c.skills.forEach(function (name) { conflicted[name] = true; });
   });
