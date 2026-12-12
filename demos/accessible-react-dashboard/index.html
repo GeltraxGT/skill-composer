@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessible React dashboard with charts — Skill Composer demo</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 44rem;
+  padding: 0 1rem; line-height: 1.55; color: #1a1a1a; background: #fdfdfb; }
+.meta { color: #555; font-size: .9em; }
+li { margin: .6rem 0; }
+code { background: #f0efe9; padding: .1em .35em; border-radius: .25em; }
+@media (prefers-color-scheme: dark) {
+  body { color: #ececec; background: #161616; }
+  .meta { color: #aaa; } code { background: #262626; }
+  a { color: #9ecbff; }
+}
+</style>
+</head>
+<body>
+<p><a href="../../web/">← Skill Composer</a></p>
+<h1>Accessible React dashboard with charts</h1>
+<p><strong>Task:</strong> build an accessible React dashboard with charts and test it</p>
+<p class="meta">Selected 8 of 716 catalogue skills by hybrid BM25 + TF-IDF retrieval (threshold 0.08), ordered into phases: design, build, verify, ship. Phase assignment follows the documented category + keyword-cue rules in composer/workflow.py; inputs/outputs are template-derived from phase and matched terms. No conflicts detected.</p>
+<h2>Phase: design</h2><ul><li><a href="https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Frontend-UI/data-visualization">data-visualization</a> <span class="meta">Code/Frontend-UI · score 0.535 · matched: charts, accessible</span><br>Select chart types and design data encodings — marks, axes, labels, and accessible chart styling.</li><li><a href="https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Frontend-UI/color-system">color-system</a> <span class="meta">Code/Frontend-UI · score 0.490 · matched: charts, accessible, build</span><br>Build a product colour system — tonal scales, semantic roles, and contrast compliance.</li></ul><h2>Phase: build</h2><ul><li><a href="https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Frontend-UI/dithercn">dithercn</a> <span class="meta">Code/Frontend-UI · score 0.665 · matched: dashboard, charts, react, build</span><br>Build any dithered visual with the dithercn engine (dither-core, in lib/dither) in a React or shadcn app.</li><li><a href="https://github.com/GeltraxGT/Skill-Info/tree/main/Video/remotion-video-creation">remotion-video-creation</a> <span class="meta">Video · score 0.586 · matched: charts, react, build</span><br>Best practices for Remotion - Video creation in React.</li><li><a href="https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Frontend-UI/react-patterns">react-patterns</a> <span class="meta">Code/Frontend-UI · score 0.512 · matched: react, accessible, build</span><br>React 18/19 patterns including hooks discipline, server/client component boundaries, Suspense + error boundaries, form actions, data fetching, state management decision trees, and accessibility-first composition.</li><li><a href="https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Frontend-UI/motion-brew">motion-brew</a> <span class="meta">Code/Frontend-UI · score 0.502 · matched: charts, react</span><br>Use Motion Brew animated React components (101 cards, forms, navigation, buttons, charts, text effects, galleries, backgrounds and feedback components built with Motion, GSAP, Three.</li></ul><h2>Phase: verify</h2><ul><li><a href="https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Testing-QA/react-testing">react-testing</a> <span class="meta">Code/Testing-QA · score 0.622 · matched: react, accessible, test</span><br>React component testing with React Testing Library, Vitest/Jest, MSW for network mocking, accessibility assertions with axe, and the decision boundary between component tests and Playwright/Cypress end-to-end runs.</li></ul><h2>Phase: ship</h2><ul><li><a href="https://github.com/GeltraxGT/Skill-Info/tree/main/Code/DevOps-Cloud/dashboard-builder">dashboard-builder</a> <span class="meta">Code/DevOps-Cloud · score 0.514 · matched: dashboard, build</span><br>Build monitoring dashboards that answer real operator questions for Grafana, SigNoz, and similar platforms.</li></ul>
+<h2>Conflicts</h2><p>None flagged.</p>
+<h2>Reading this composition honestly</h2>
+<p>Four phases populated (design → build → verify → ship) and the core picks are on-topic: data-visualization and color-system for design, dithercn / react-patterns / motion-brew for build, react-testing for verify. One honest miss: remotion-video-creation scored on &quot;react&quot; + &quot;charts&quot; in its description — lexical retrieval cannot tell a video skill from a dashboard skill when the words overlap. That is exactly why every pick ships with its evidence terms.</p>
+<h2>Files</h2>
+<ul>
+<li><a href="SKILL.md">SKILL.md</a> — generated combined skill</li>
+<li><a href="plan.md">plan.md</a> — workflow plan</li>
+<li><a href="composition.json">composition.json</a> — machine-readable composition</li>
+<li><a href="README.md">README.md</a> — rationale and reproduction command</li>
+</ul>
+<p class="meta">Retrieval + template composition, no LLM: skills were selected by hybrid BM25 + TF-IDF lexical retrieval over the Skill-Info catalogue metadata, ordered into phases by documented category + keyword-cue rules, and the SKILL.md / plan were rendered from templates. Scores and matched terms are evidence, not judgement — check each pick before loading it.</p>
+</body>
+</html>
