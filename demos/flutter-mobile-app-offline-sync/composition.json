@@ -1,0 +1,209 @@
+{
+  "task": "build a Flutter mobile app with offline sync and push notifications",
+  "generated": "2026-12-12T13:57:55Z",
+  "catalogue_count": 716,
+  "phases": [
+    {
+      "phase": "design",
+      "skills": [
+        {
+          "name": "apple-design",
+          "category": "Code/Frontend-UI",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Frontend-UI/apple-design",
+          "license": "unknown",
+          "score": 0.530393,
+          "evidence": {
+            "terms": [
+              "flutter",
+              "mobile",
+              "app"
+            ],
+            "excerpt": "Use it to audit, review, critique, or improve any mobile app (iOS, Flutter, React Native) or desktop app (macOS, Tauri, Electron) design: design review, UI audit, HIG compliance, accessibility audit, dark mode, Liquid…"
+          },
+          "inputs": [
+            "discover findings",
+            "brand and product constraints",
+            "task context covering: flutter, mobile, app (template-derived)"
+          ],
+          "outputs": [
+            "design direction / specification",
+            "wireframes or prototypes"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "build",
+      "skills": [
+        {
+          "name": "flutter-dart-code-review",
+          "category": "Code/Mobile",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Mobile/flutter-dart-code-review",
+          "license": "MIT (ECC upstream)",
+          "score": 0.664827,
+          "evidence": {
+            "terms": [
+              "flutter",
+              "mobile",
+              "build"
+            ],
+            "excerpt": "Library-agnostic Flutter/Dart code review checklist covering widget best practices, state management patterns (BLoC, Riverpod, Provider, GetX, MobX, Signals), Dart idioms, performance, accessibility, security, and cle…"
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: flutter, mobile, build (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "dart-flutter-patterns",
+          "category": "Code/Mobile",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Mobile/dart-flutter-patterns",
+          "license": "MIT (ECC upstream)",
+          "score": 0.613449,
+          "evidence": {
+            "terms": [
+              "flutter",
+              "mobile"
+            ],
+            "excerpt": "Production-ready Dart and Flutter patterns covering null safety, immutable state with Freezed, async composition, widget architecture, state management (BLoC, Riverpod, Provider), GoRouter navigation with auth guards,…"
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: flutter, mobile (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "foundation-models-on-device",
+          "category": "Code/Mobile",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Mobile/foundation-models-on-device",
+          "license": "MIT (ECC upstream)",
+          "score": 0.517035,
+          "evidence": {
+            "terms": [
+              "offline",
+              "mobile",
+              "app"
+            ],
+            "excerpt": "Apple FoundationModels framework for on-device LLM — text generation, guided generation with @Generable, tool calling, and snapshot streaming in iOS 26+. Use when adding on-device LLM features with Apple FoundationMod…"
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: offline, mobile, app (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "logo-animation",
+          "category": "Animations",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Animations/logo-animation",
+          "license": "unknown",
+          "score": 0.505842,
+          "evidence": {
+            "terms": [
+              "sync",
+              "app",
+              "build"
+            ],
+            "excerpt": "This skill should be used when the user asks to \"animate our logo\", \"make a logo intro/stinger\", \"build a brand reveal\", \"create an app splash animation\", \"loop a loader logo\", \"draw on our SVG mark\", \"morph an icon i…"
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: sync, app, build (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "unified-notifications-ops",
+          "category": "Agents-Workflows",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Agents-Workflows/unified-notifications-ops",
+          "license": "MIT (ECC upstream)",
+          "score": 0.454754,
+          "evidence": {
+            "terms": [
+              "notifications"
+            ],
+            "excerpt": "Operate notifications as one ECC-native workflow across GitHub, Linear, desktop alerts, hooks, and connected communication surfaces."
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: notifications (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "android-for-cars-parked-apps",
+          "category": "Code/Mobile",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Mobile/android-for-cars-parked-apps",
+          "license": "unknown",
+          "score": 0.399239,
+          "evidence": {
+            "terms": [
+              "mobile",
+              "app",
+              "build"
+            ],
+            "excerpt": "Adapt existing Android video streaming apps, games, and web browsers to run as parked apps on Android Auto and Android Automotive OS."
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: mobile, app, build (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "mobile-native",
+          "category": "Code/Frontend-UI",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Frontend-UI/mobile-native",
+          "license": "unknown",
+          "score": 0.393301,
+          "evidence": {
+            "terms": [
+              "mobile",
+              "app",
+              "build"
+            ],
+            "excerpt": "Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website in a browser\" from something that feels installed."
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: mobile, app, build (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "no_match": false,
+  "rationale": "Selected 8 of 716 catalogue skills by hybrid BM25 + TF-IDF retrieval (threshold 0.08), ordered into phases: design, build. Phase assignment follows the documented category + keyword-cue rules in composer/workflow.py; inputs/outputs are template-derived from phase and matched terms. No conflicts detected."
+}

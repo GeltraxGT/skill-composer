@@ -1,0 +1,220 @@
+{
+  "task": "automate daily GitHub issue triage and changelog reports",
+  "generated": "2026-12-12T13:57:55Z",
+  "catalogue_count": 716,
+  "phases": [
+    {
+      "phase": "discover",
+      "skills": [
+        {
+          "name": "project-flow-ops",
+          "category": "Product-Business",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Product-Business/project-flow-ops",
+          "license": "MIT (ECC upstream)",
+          "score": 0.348906,
+          "evidence": {
+            "terms": [
+              "github",
+              "triage"
+            ],
+            "excerpt": "Operate execution flow across GitHub and Linear by triaging issues and pull requests, linking active work, and keeping GitHub public-facing while Linear remains the internal execution layer."
+          },
+          "inputs": [
+            "task brief",
+            "existing research and context",
+            "task context covering: github, triage (template-derived)"
+          ],
+          "outputs": [
+            "findings and constraints",
+            "prioritised requirements"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "build",
+      "skills": [
+        {
+          "name": "triage-issue-reports",
+          "category": "Agents-Workflows",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Agents-Workflows/triage-issue-reports",
+          "license": "MIT",
+          "score": 0.700795,
+          "evidence": {
+            "terms": [
+              "automate",
+              "issue",
+              "triage",
+              "reports"
+            ],
+            "excerpt": "Triage Slack issue reports with one thread-only verdict, evidence review, cause-aware routing, tracker dedupe, and fail-closed ticket creation."
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: automate, issue, triage, reports (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "triage",
+          "category": "Agents-Workflows",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Agents-Workflows/triage",
+          "license": "unknown",
+          "score": 0.3827,
+          "evidence": {
+            "terms": [
+              "issue",
+              "triage"
+            ],
+            "excerpt": "Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs."
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: issue, triage (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "setup-matt-pocock-skills",
+          "category": "Code/Frontend-UI",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Frontend-UI/setup-matt-pocock-skills",
+          "license": "unknown",
+          "score": 0.358737,
+          "evidence": {
+            "terms": [
+              "issue",
+              "triage"
+            ],
+            "excerpt": "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout."
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: issue, triage (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "to-spec",
+          "category": "Agents-Workflows",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Agents-Workflows/to-spec",
+          "license": "unknown",
+          "score": 0.298787,
+          "evidence": {
+            "terms": [
+              "issue",
+              "triage"
+            ],
+            "excerpt": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: issue, triage (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "reproduce-and-fix-issues",
+          "category": "Agents-Workflows",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Agents-Workflows/reproduce-and-fix-issues",
+          "license": "MIT",
+          "score": 0.28056,
+          "evidence": {
+            "terms": [
+              "automate",
+              "triage"
+            ],
+            "excerpt": "Use only from the configured Benny repro automation."
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: automate, triage (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "verify",
+      "skills": [
+        {
+          "name": "issue-review",
+          "category": "Agents-Workflows",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Agents-Workflows/issue-review",
+          "license": "MIT (ECC upstream)",
+          "score": 0.704941,
+          "evidence": {
+            "terms": [
+              "github",
+              "issue",
+              "triage",
+              "reports"
+            ],
+            "excerpt": "Review a GitHub issue the way /code-review reviews a PR."
+          },
+          "inputs": [
+            "implementation under test",
+            "acceptance criteria",
+            "task context covering: github, issue, triage, reports (template-derived)"
+          ],
+          "outputs": [
+            "test / audit report",
+            "fix list with severity"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "ship",
+      "skills": [
+        {
+          "name": "github-ops",
+          "category": "Code/DevOps-Cloud",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Code/DevOps-Cloud/github-ops",
+          "license": "MIT (ECC upstream)",
+          "score": 0.702349,
+          "evidence": {
+            "terms": [
+              "automate",
+              "github",
+              "issue",
+              "triage"
+            ],
+            "excerpt": "GitHub repository operations, automation, and management."
+          },
+          "inputs": [
+            "verified build",
+            "release notes",
+            "task context covering: automate, github, issue, triage (template-derived)"
+          ],
+          "outputs": [
+            "deployed / published release",
+            "rollback plan"
+          ]
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "no_match": false,
+  "rationale": "Selected 8 of 716 catalogue skills by hybrid BM25 + TF-IDF retrieval (threshold 0.08), ordered into phases: discover, build, verify, ship. Phase assignment follows the documented category + keyword-cue rules in composer/workflow.py; inputs/outputs are template-derived from phase and matched terms. No conflicts detected."
+}

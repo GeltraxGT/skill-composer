@@ -1,9 +1,193 @@
 # Skill Composer
 
-Describe a task. Skill Composer selects skills from the
-[Skill-Info](https://github.com/GeltraxGT/Skill-Info) catalogue (716 agent
-skills), ranks them by hybrid retrieval with evidence, orders them into a
-workflow, and generates a brand-new combined `SKILL.md` you can download.
+**Describe a task. Get a workflow made of real skills — with the evidence
+for every pick, and a brand-new combined `SKILL.md` to download.**
 
-Part of the Crazy Concepts series. Retrieval + template composition — no LLM
-required. Full README lands with the first release; see `CONTRACT.md`.
+There are 716 agent skills in the
+[Skill-Info](https://github.com/GeltraxGT/Skill-Info) catalogue. Nobody can
+hold 716 skills in their head, and loading all of them into an agent's
+context is wasteful. Skill Composer is the missing front door: you describe
+the job in plain words, it retrieves the handful of skills that actually
+fit, shows *why* each one was chosen (matched terms + the description
+excerpt that matched), orders them into a phased workflow, flags overlaps
+instead of silently dropping them, and generates a combined `SKILL.md` +
+workflow plan you can hand to an agent.
+
+**Live demo:** <https://geltraxgt.github.io/skill-composer/>
+
+**Retrieval + template composition — no LLM.** Nothing here calls a model.
+Selection is deterministic lexical retrieval; the generated files are
+rendered from templates. Same task + same catalogue = same composition,
+every time, in the browser and on the command line.
+
+![Composing a workflow in the web UI](docs/screenshots/compose-flow.gif)
+
+![Skill Composer home — catalogue loaded, task input, honest no-LLM label](docs/screenshots/home.png)
+
+## What you get
+
+For a task like *"build an accessible React dashboard with charts and test
+it"*, the composer returns 8 skills ordered into phases
+(design → build → verify → ship), each with a relevance score, the exact
+terms that matched, and a link back to the skill in Skill-Info — plus a
+generated `SKILL.md` (valid standalone skill: YAML frontmatter, phased
+workflow, conflicts & resolutions, provenance) and a `plan.md`.
+
+![A composed workflow with summary and download buttons](docs/screenshots/workflow.png)
+
+![Conflicts flagged for human resolution, and a skill card with its evidence](docs/screenshots/workflow-phases.png)
+
+## How it works
+
+1. **Catalogue.** `data/catalogue.json` is a shipped snapshot of the 716
+   skills in Skill-Info's `know.md` (15 categories — 159 Frontend-UI, 159
+   Agents-Workflows, 57 Video, 47 Mobile, and 11 more), generated
+   2026-12-12. Metadata and links only: skill source stays in Skill-Info
+   under its own licence. See [`data/README.md`](data/README.md) for
+   provenance and regeneration.
+2. **Retrieve.** Hybrid BM25 + TF-IDF cosine over each skill's name,
+   category, description and how-it-works text, implemented identically in
+   Python (`composer/retrieval.py`) and JavaScript (`web/composer.js`) —
+   the same task selects the same skills with the same scores on both
+   surfaces. Skills below the 0.08 relevance threshold are not padded in;
+   if nothing clears it you get an honest no-match (CLI exit code 2), not
+   filler.
+3. **Compose.** Selected skills are ordered into workflow phases —
+   `discover → design → build → verify → ship → operate` — by documented
+   category + keyword-cue rules. Inputs/outputs per skill are
+   template-derived from the phase and matched terms, and labelled as such.
+4. **Flag, never drop.** Near-duplicate skills and same-phase overlaps are
+   surfaced as conflicts for a human to resolve. Nothing selected is
+   silently removed.
+5. **Generate.** A template renders the combined `SKILL.md` and `plan.md`:
+   purpose, workflow by phase with evidence, conflicts, and provenance
+   links back to Skill-Info.
+
+## Quickstart
+
+### Web
+
+Open <https://geltraxgt.github.io/skill-composer/>, describe the task,
+compose, download `SKILL.md` / `plan.md`. Everything runs client-side
+(vanilla HTML/CSS/JS, no external resources); shareable links work too —
+`?task=<your task>` auto-composes on load.
+
+To run it locally:
+
+```bash
+git clone https://github.com/GeltraxGT/skill-composer.git
+cd skill-composer
+python3 -m http.server 8000
+# open http://localhost:8000/web/
+```
+
+### CLI
+
+Python 3.10+, standard library only — nothing to install.
+
+```bash
+python3 -m composer compose "build an accessible React dashboard with charts and test it"
+python3 -m composer compose "edit a travel video with motion graphics and captions" --out out/travel-video
+python3 -m composer compose "automate daily GitHub issue triage and changelog reports" --top 12 --json
+```
+
+`--out DIR` writes `SKILL.md`, `plan.md` and `composition.json`.
+`bin/composer` is an equivalent executable wrapper. Exit codes: `0`
+success, `2` honest no-match, `1` error.
+
+Regenerate the catalogue snapshot from Skill-Info's `know.md`:
+
+```bash
+python3 tools/build_catalogue.py --out data/catalogue.json
+```
+
+### Tests
+
+```bash
+python3 -m unittest discover -s tests -v   # 68 tests
+```
+
+CI runs the suite on Python 3.10 and 3.12.
+
+## Demo compositions
+
+Five real compositions, each generated by actually running the CLI and
+committed with its `composition.json`, generated `SKILL.md`, `plan.md`, a
+rationale README (including an honest read of where retrieval missed), and
+a static page the web gallery links to:
+
+| Demo | Task | Phases |
+| --- | --- | --- |
+| [Accessible React dashboard](demos/accessible-react-dashboard/) | build an accessible React dashboard with charts and test it | design → build → verify → ship |
+| [Travel video](demos/travel-video-motion-graphics/) | edit a travel video with motion graphics and captions | build |
+| [Coffee brand identity](demos/coffee-brand-identity-landing-page/) | design a brand identity and landing page for a coffee startup | discover → design → build |
+| [GitHub issue triage](demos/github-issue-triage-automation/) | automate daily GitHub issue triage and changelog reports | discover → build → verify → ship |
+| [Flutter mobile app](demos/flutter-mobile-app-offline-sync/) | build a Flutter mobile app with offline sync and push notifications | design → build |
+
+![Demo compositions gallery in the web UI](docs/screenshots/gallery.png)
+
+Regenerate the demo pages and gallery index after re-running the CLI:
+
+```bash
+python3 scripts/render_demos.py
+```
+
+## Honest limits
+
+- **No LLM, on purpose.** Selection is lexical (BM25 + TF-IDF over
+  catalogue metadata) and generation is templated. The composer cannot
+  understand your task — it can only match words. That means occasional
+  passengers: the dashboard demo pulls in `remotion-video-creation`
+  because its description mentions React and charts; the Flutter demo
+  pulls in `logo-animation` on "sync" + "app". Every pick ships with its
+  matched terms precisely so you can spot and drop those in seconds.
+- **Phase and conflict heuristics are rules, not judgement**, and the web
+  and CLI rule sets are documented separately (`web/composer.js`,
+  `composer/workflow.py`) — retrieval is identical across surfaces, but
+  phase assignment and conflict flagging can differ slightly for the same
+  task. Inputs/outputs are template-derived, not inferred from the skills'
+  actual contents.
+- **Metadata and links only.** The catalogue contains names, categories,
+  descriptions and URLs — never skill source. Licence gates from Skill-Info
+  are honoured: no React Bits source (MIT + Commons Clause forbids bundled
+  redistribution) and no ITF-licensed font content anywhere in this repo.
+- **Licences are only as known as the source.** Of the 716 skills, 513 are
+  recorded as MIT (310 of those "MIT (ECC upstream)"), 2 as Apache-2.0, 1
+  as "see LICENSE file", and **200 are recorded as `unknown`** because
+  `know.md` omits the licence — recorded as unknown rather than guessed.
+  Check a skill's own licence in Skill-Info before redistributing it.
+- **The catalogue is a snapshot.** It reflects Skill-Info as of 2026-12-12;
+  regenerate it (above) to pick up catalogue changes.
+
+## What it could become
+
+- **Semantic retrieval alongside lexical** — embeddings over the same
+  metadata, blended with BM25, still with per-pick evidence. The evidence
+  requirement is the design constraint that keeps it honest.
+- **One canonical workflow engine** shared by web and CLI (compile the
+  Python rules to JS, or vice versa), so phases and conflicts match
+  everywhere, not just retrieval.
+- **Feedback into the catalogue** — compositions people actually keep are
+  signal: which skills co-occur, which picks get dropped as passengers,
+  which categories are missing a discover/ship skill.
+- **An MCP server** exposing `compose(task)` so an agent can assemble its
+  own skill set at the start of a job — retrieval first, context spent
+  only on skills that earned their place.
+- **Composition diffing** — re-compose after a catalogue update and see
+  exactly which picks changed and why.
+
+## Crazy Concepts series
+
+Skill Composer is part of the Crazy Concepts series by
+[GeltraxGT](https://github.com/GeltraxGT): small, real, working systems
+built around one idea each, with their limits stated plainly. Siblings:
+
+- [CI Healer](https://github.com/GeltraxGT/ci-healer) — diagnoses seeded
+  CI failures from real logs and opens fix PRs; refuses to edit tests.
+- [Paper-to-Playable](https://github.com/GeltraxGT/paper-to-playable) —
+  turns real papers (K-Means++, PageRank, BOIDS) into playable demos.
+- [Agent Swarm Theatre](https://github.com/GeltraxGT/agent-swarm-theatre) —
+  real agents performing shows live, mistakes and fixes included.
+
+Build contract: [`CONTRACT.md`](CONTRACT.md). Licence: MIT (this repo's
+code; catalogue skills keep their own licences in Skill-Info).

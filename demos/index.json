@@ -1,0 +1,58 @@
+{
+  "demos": [
+    {
+      "slug": "accessible-react-dashboard",
+      "title": "Accessible React dashboard with charts",
+      "task": "build an accessible React dashboard with charts and test it",
+      "skill_count": 8,
+      "phases": [
+        "design",
+        "build",
+        "verify",
+        "ship"
+      ]
+    },
+    {
+      "slug": "travel-video-motion-graphics",
+      "title": "Travel video with motion graphics and captions",
+      "task": "edit a travel video with motion graphics and captions",
+      "skill_count": 8,
+      "phases": [
+        "build"
+      ]
+    },
+    {
+      "slug": "coffee-brand-identity-landing-page",
+      "title": "Brand identity and landing page for a coffee startup",
+      "task": "design a brand identity and landing page for a coffee startup",
+      "skill_count": 8,
+      "phases": [
+        "discover",
+        "design",
+        "build"
+      ]
+    },
+    {
+      "slug": "github-issue-triage-automation",
+      "title": "Automated GitHub issue triage and changelog reports",
+      "task": "automate daily GitHub issue triage and changelog reports",
+      "skill_count": 8,
+      "phases": [
+        "discover",
+        "build",
+        "verify",
+        "ship"
+      ]
+    },
+    {
+      "slug": "flutter-mobile-app-offline-sync",
+      "title": "Flutter mobile app with offline sync and push notifications",
+      "task": "build a Flutter mobile app with offline sync and push notifications",
+      "skill_count": 8,
+      "phases": [
+        "design",
+        "build"
+      ]
+    }
+  ]
+}

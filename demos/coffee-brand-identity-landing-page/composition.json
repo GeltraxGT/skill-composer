@@ -1,0 +1,217 @@
+{
+  "task": "design a brand identity and landing page for a coffee startup",
+  "generated": "2026-12-12T13:57:54Z",
+  "catalogue_count": 716,
+  "phases": [
+    {
+      "phase": "discover",
+      "skills": [
+        {
+          "name": "marketing-campaign",
+          "category": "Product-Business",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Product-Business/marketing-campaign",
+          "license": "MIT (ECC upstream)",
+          "score": 0.455024,
+          "evidence": {
+            "terms": [
+              "landing",
+              "page"
+            ],
+            "excerpt": "Covers audience research, positioning, campaign angle definition, landing page copy, email sequences, social posts, ad copy, short-form video scripts, and content calendars."
+          },
+          "inputs": [
+            "task brief",
+            "existing research and context",
+            "task context covering: landing, page (template-derived)"
+          ],
+          "outputs": [
+            "findings and constraints",
+            "prioritised requirements"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "design",
+      "skills": [
+        {
+          "name": "brand",
+          "category": "Design",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Design/brand",
+          "license": "MIT",
+          "score": 0.710219,
+          "evidence": {
+            "terms": [
+              "identity",
+              "brand",
+              "design"
+            ],
+            "excerpt": "Brand voice, visual identity, messaging frameworks, asset management, brand consistency."
+          },
+          "inputs": [
+            "discover findings",
+            "brand and product constraints",
+            "task context covering: identity, brand, design (template-derived)"
+          ],
+          "outputs": [
+            "design direction / specification",
+            "wireframes or prototypes"
+          ]
+        },
+        {
+          "name": "brand-identity",
+          "category": "Design",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Design/brand-identity",
+          "license": "MIT",
+          "score": 0.6791,
+          "evidence": {
+            "terms": [
+              "identity",
+              "brand",
+              "design"
+            ],
+            "excerpt": "Brand identity sets from one brief - logo, typography and colour palette built together, measured (contrast, colour blindness, glyph coverage, font licences, small-size logo renders) and compared side by side as ident…"
+          },
+          "inputs": [
+            "discover findings",
+            "brand and product constraints",
+            "task context covering: identity, brand, design (template-derived)"
+          ],
+          "outputs": [
+            "design direction / specification",
+            "wireframes or prototypes"
+          ]
+        },
+        {
+          "name": "brand-discovery",
+          "category": "Design",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Design/brand-discovery",
+          "license": "MIT (ECC upstream)",
+          "score": 0.607176,
+          "evidence": {
+            "terms": [
+              "identity",
+              "brand",
+              "design"
+            ],
+            "excerpt": "Run a structured, resumable multi-session brand identity interview across 8 modules (purpose, positioning, audience, personality, voice, narrative, founder tension) using laddering, 5 Whys, and projective techniques,…"
+          },
+          "inputs": [
+            "discover findings",
+            "brand and product constraints",
+            "task context covering: identity, brand, design (template-derived)"
+          ],
+          "outputs": [
+            "design direction / specification",
+            "wireframes or prototypes"
+          ]
+        },
+        {
+          "name": "design",
+          "category": "Design",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Design/design",
+          "license": "MIT",
+          "score": 0.57444,
+          "evidence": {
+            "terms": [
+              "identity",
+              "brand",
+              "design"
+            ],
+            "excerpt": "Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini, Atlas Cloud, or MuAPI AI), corporate identity program (50 deliverables, CIP mockups), HTML presentations (Chart."
+          },
+          "inputs": [
+            "discover findings",
+            "brand and product constraints",
+            "task context covering: identity, brand, design (template-derived)"
+          ],
+          "outputs": [
+            "design direction / specification",
+            "wireframes or prototypes"
+          ]
+        },
+        {
+          "name": "brand-voice",
+          "category": "Design",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Design/brand-voice",
+          "license": "MIT (ECC upstream)",
+          "score": 0.508645,
+          "evidence": {
+            "terms": [
+              "landing",
+              "brand",
+              "page",
+              "design"
+            ],
+            "excerpt": "Build a source-derived writing style profile from real posts, essays, launch notes, docs, or site copy, then reuse that profile across content, outreach, and social workflows. Use when the user wants voice consistency…"
+          },
+          "inputs": [
+            "discover findings",
+            "brand and product constraints",
+            "task context covering: landing, brand, page, design (template-derived)"
+          ],
+          "outputs": [
+            "design direction / specification",
+            "wireframes or prototypes"
+          ]
+        },
+        {
+          "name": "illustration-style",
+          "category": "Design",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Design/illustration-style",
+          "license": "MIT",
+          "score": 0.477341,
+          "evidence": {
+            "terms": [
+              "identity",
+              "brand",
+              "design"
+            ],
+            "excerpt": "For icons, use icon-system (design-systems)."
+          },
+          "inputs": [
+            "discover findings",
+            "brand and product constraints",
+            "task context covering: identity, brand, design (template-derived)"
+          ],
+          "outputs": [
+            "design direction / specification",
+            "wireframes or prototypes"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "build",
+      "skills": [
+        {
+          "name": "design-taste-frontend",
+          "category": "Code/Frontend-UI",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Frontend-UI/design-taste-frontend",
+          "license": "unknown",
+          "score": 0.430359,
+          "evidence": {
+            "terms": [
+              "landing",
+              "page",
+              "design"
+            ],
+            "excerpt": "ai: plain copy in a voice of its own, one system, one section per screen, equal edges, real photographs and real product UI (licensed stand-in photographs when the client has none; a product render only when the brief…"
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: landing, page, design (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "no_match": false,
+  "rationale": "Selected 8 of 716 catalogue skills by hybrid BM25 + TF-IDF retrieval (threshold 0.08), ordered into phases: discover, design, build. Phase assignment follows the documented category + keyword-cue rules in composer/workflow.py; inputs/outputs are template-derived from phase and matched terms. No conflicts detected."
+}

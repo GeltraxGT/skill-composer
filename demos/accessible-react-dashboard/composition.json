@@ -1,0 +1,220 @@
+{
+  "task": "build an accessible React dashboard with charts and test it",
+  "generated": "2026-12-12T13:57:50Z",
+  "catalogue_count": 716,
+  "phases": [
+    {
+      "phase": "design",
+      "skills": [
+        {
+          "name": "data-visualization",
+          "category": "Code/Frontend-UI",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Frontend-UI/data-visualization",
+          "license": "MIT",
+          "score": 0.53516,
+          "evidence": {
+            "terms": [
+              "charts",
+              "accessible"
+            ],
+            "excerpt": "Select chart types and design data encodings — marks, axes, labels, and accessible chart styling."
+          },
+          "inputs": [
+            "discover findings",
+            "brand and product constraints",
+            "task context covering: charts, accessible (template-derived)"
+          ],
+          "outputs": [
+            "design direction / specification",
+            "wireframes or prototypes"
+          ]
+        },
+        {
+          "name": "color-system",
+          "category": "Code/Frontend-UI",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Frontend-UI/color-system",
+          "license": "MIT",
+          "score": 0.490205,
+          "evidence": {
+            "terms": [
+              "charts",
+              "accessible",
+              "build"
+            ],
+            "excerpt": "Build a product colour system — tonal scales, semantic roles, and contrast compliance."
+          },
+          "inputs": [
+            "discover findings",
+            "brand and product constraints",
+            "task context covering: charts, accessible, build (template-derived)"
+          ],
+          "outputs": [
+            "design direction / specification",
+            "wireframes or prototypes"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "build",
+      "skills": [
+        {
+          "name": "dithercn",
+          "category": "Code/Frontend-UI",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Frontend-UI/dithercn",
+          "license": "MIT",
+          "score": 0.665165,
+          "evidence": {
+            "terms": [
+              "dashboard",
+              "charts",
+              "react",
+              "build"
+            ],
+            "excerpt": "Build any dithered visual with the dithercn engine (dither-core, in lib/dither) in a React or shadcn app."
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: dashboard, charts, react, build (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "remotion-video-creation",
+          "category": "Video",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Video/remotion-video-creation",
+          "license": "MIT (ECC upstream)",
+          "score": 0.58645,
+          "evidence": {
+            "terms": [
+              "charts",
+              "react",
+              "build"
+            ],
+            "excerpt": "Best practices for Remotion - Video creation in React."
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: charts, react, build (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "react-patterns",
+          "category": "Code/Frontend-UI",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Frontend-UI/react-patterns",
+          "license": "MIT (ECC upstream)",
+          "score": 0.511592,
+          "evidence": {
+            "terms": [
+              "react",
+              "accessible",
+              "build"
+            ],
+            "excerpt": "React 18/19 patterns including hooks discipline, server/client component boundaries, Suspense + error boundaries, form actions, data fetching, state management decision trees, and accessibility-first composition."
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: react, accessible, build (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "motion-brew",
+          "category": "Code/Frontend-UI",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Frontend-UI/motion-brew",
+          "license": "unknown",
+          "score": 0.501679,
+          "evidence": {
+            "terms": [
+              "charts",
+              "react"
+            ],
+            "excerpt": "Use Motion Brew animated React components (101 cards, forms, navigation, buttons, charts, text effects, galleries, backgrounds and feedback components built with Motion, GSAP, Three."
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: charts, react (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "verify",
+      "skills": [
+        {
+          "name": "react-testing",
+          "category": "Code/Testing-QA",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Code/Testing-QA/react-testing",
+          "license": "MIT (ECC upstream)",
+          "score": 0.621873,
+          "evidence": {
+            "terms": [
+              "react",
+              "accessible",
+              "test"
+            ],
+            "excerpt": "React component testing with React Testing Library, Vitest/Jest, MSW for network mocking, accessibility assertions with axe, and the decision boundary between component tests and Playwright/Cypress end-to-end runs."
+          },
+          "inputs": [
+            "implementation under test",
+            "acceptance criteria",
+            "task context covering: react, accessible, test (template-derived)"
+          ],
+          "outputs": [
+            "test / audit report",
+            "fix list with severity"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "ship",
+      "skills": [
+        {
+          "name": "dashboard-builder",
+          "category": "Code/DevOps-Cloud",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Code/DevOps-Cloud/dashboard-builder",
+          "license": "MIT (ECC upstream)",
+          "score": 0.513509,
+          "evidence": {
+            "terms": [
+              "dashboard",
+              "build"
+            ],
+            "excerpt": "Build monitoring dashboards that answer real operator questions for Grafana, SigNoz, and similar platforms."
+          },
+          "inputs": [
+            "verified build",
+            "release notes",
+            "task context covering: dashboard, build (template-derived)"
+          ],
+          "outputs": [
+            "deployed / published release",
+            "rollback plan"
+          ]
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "no_match": false,
+  "rationale": "Selected 8 of 716 catalogue skills by hybrid BM25 + TF-IDF retrieval (threshold 0.08), ordered into phases: design, build, verify, ship. Phase assignment follows the documented category + keyword-cue rules in composer/workflow.py; inputs/outputs are template-derived from phase and matched terms. No conflicts detected."
+}

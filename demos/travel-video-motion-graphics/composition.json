@@ -1,0 +1,207 @@
+{
+  "task": "edit a travel video with motion graphics and captions",
+  "generated": "2026-12-12T13:57:54Z",
+  "catalogue_count": 716,
+  "phases": [
+    {
+      "phase": "build",
+      "skills": [
+        {
+          "name": "reverse-any-video",
+          "category": "Video",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Video/reverse-any-video",
+          "license": "unknown",
+          "score": 0.669425,
+          "evidence": {
+            "terms": [
+              "graphics",
+              "edit",
+              "video",
+              "motion"
+            ],
+            "excerpt": "Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI-generated footage - checked against the original frame by frame."
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: graphics, edit, video, motion (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "remotion-captions",
+          "category": "Video",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Video/remotion-captions",
+          "license": "unknown",
+          "score": 0.584252,
+          "evidence": {
+            "terms": [
+              "captions",
+              "video"
+            ],
+            "excerpt": "Transcribing, displaying and animating captions"
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: captions, video (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "talking-head-b-roll",
+          "category": "Video",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Video/talking-head-b-roll",
+          "license": "unknown",
+          "score": 0.577827,
+          "evidence": {
+            "terms": [
+              "graphics",
+              "video",
+              "motion"
+            ],
+            "excerpt": "Add b-roll motion graphics to a talking-head video."
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: graphics, video, motion (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "hyperframes",
+          "category": "Video",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Video/hyperframes",
+          "license": "unknown",
+          "score": 0.573684,
+          "evidence": {
+            "terms": [
+              "captions",
+              "edit",
+              "video"
+            ],
+            "excerpt": "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays."
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: captions, edit, video (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "motion-art-direction",
+          "category": "Video",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Video/motion-art-direction",
+          "license": "unknown",
+          "score": 0.525276,
+          "evidence": {
+            "terms": [
+              "graphics",
+              "video",
+              "motion"
+            ],
+            "excerpt": "This skill should be used when the user asks to \"direct a motion graphics video\", \"do creative/art direction for a video\", \"define a motion language\", \"set the tone and pacing\", \"make the animation feel consistent\", \"…"
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: graphics, video, motion (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "presentation-video",
+          "category": "Video",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Video/presentation-video",
+          "license": "unknown",
+          "score": 0.516875,
+          "evidence": {
+            "terms": [
+              "graphics",
+              "video",
+              "motion"
+            ],
+            "excerpt": "This skill should be used when the user asks to \"make an animated presentation\", \"turn a pitch deck into a video\", \"convert slides/a deck to video\", \"make a presentation video\", \"build a deck video\", \"narrate a slide…"
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: graphics, video, motion (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "remotion-elements",
+          "category": "Video",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Video/remotion-elements",
+          "license": "unknown",
+          "score": 0.483697,
+          "evidence": {
+            "terms": [
+              "captions",
+              "edit",
+              "video"
+            ],
+            "excerpt": "Installs Elements, reusable video components such as titles, backgrounds, charts and caption styles, into a Remotion project with npx remotion elements use."
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: captions, edit, video (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        },
+        {
+          "name": "map-animation",
+          "category": "Video",
+          "url": "https://github.com/GeltraxGT/Skill-Info/tree/main/Video/map-animation",
+          "license": "unknown",
+          "score": 0.48318,
+          "evidence": {
+            "terms": [
+              "graphics",
+              "video",
+              "motion"
+            ],
+            "excerpt": "This skill should be used when the user asks to \"make a Vox-style map animation\", \"animate a map zoom\", \"draw a route on a map\", \"highlight a country/region\", \"use Google Earth Studio\", \"drop pins on a map and animate…"
+          },
+          "inputs": [
+            "design specification / requirements",
+            "existing codebase or assets",
+            "task context covering: graphics, video, motion (template-derived)"
+          ],
+          "outputs": [
+            "working implementation",
+            "documented changes"
+          ]
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "no_match": false,
+  "rationale": "Selected 8 of 716 catalogue skills by hybrid BM25 + TF-IDF retrieval (threshold 0.08), ordered into phases: build. Phase assignment follows the documented category + keyword-cue rules in composer/workflow.py; inputs/outputs are template-derived from phase and matched terms. No conflicts detected."
+}
